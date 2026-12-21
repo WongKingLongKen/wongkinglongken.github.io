@@ -1,77 +1,97 @@
-body {
-    font-family: 'JetBrains Mono', monospace;
-    margin: 0;
-    padding: 0;
-    background: linear-gradient(to right, #E6ADBC, #E6D8AD);
-    color: #333;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+#todo-app {
+  width: 100%;
+  min-height: 65vh;
 }
 
-#todo-app {
-    width: 90%;
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+#todo-form {
+  display: flex;
+  gap: 12px;
+  max-width: 720px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+#todo-form input[type="text"],
+#todo-list input[type="text"] {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border-solid);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: 400 14px/1.5 "IBM Plex Mono", monospace;
 }
 
 #todo-form input[type="text"] {
-    width: 70%;
-    padding: 10px;
-    border: 2px solid #ddd;
-    border-radius: 4px;
-    margin-right: 10px;
-    font-family: 'JetBrains Mono', monospace;
+  flex: 1;
 }
-  
-#todo-form button {
-    padding: 10px 20px;
-    background-color: #5F9EA0;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    font-family: 'JetBrains Mono', monospace;
-}
-  
-#todo-form button:hover {
-    background-color: #4682B4;
+
+#todo-form button,
+#todo-list button {
+  padding: 10px 14px;
+  border: 1px solid var(--border-solid);
+  background: var(--bg-primary);
+  color: var(--text-heading);
+  font: 400 12px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
 #todo-list {
-    list-style: none;
-    padding: 0;
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-  
+
 #todo-list li {
-    background-color: #f9f9f9;
-    margin-top: 10px;
-    padding: 10px;
-    border-radius: 4px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: 'JetBrains Mono', monospace;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-hairline);
 }
 
-#todo-list li button {
-    padding: 5px 10px;
-    background-color: #5F9EA0;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    margin-left: 10px;
-    font-family: 'JetBrains Mono', monospace;
+#todo-list li:hover {
+  background: var(--bg-contrast);
+  color: var(--text-on-contrast);
 }
 
-#todo-list li button:hover {
-    background-color: #4682B4;
+.task-content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-controls input[type="checkbox"] {
+  accent-color: var(--bg-contrast);
+}
+
+#todo-list li button:hover,
+#todo-form button:hover {
+  background: var(--bg-contrast);
+  color: var(--text-on-contrast);
+}
+
+@media (max-width: 560px) {
+  #todo-form {
+    flex-direction: column;
+  }
+
+  #todo-list li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .task-controls {
+    flex-wrap: wrap;
+  }
 }
