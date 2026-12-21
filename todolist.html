@@ -1,22 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>To-Do List App</title>
   <script type="module" src="dist/bundle.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="todolist-style.css">
+  <script src="theme.js" defer></script>
 </head>
 <body>
-  <div id="todo-app">
-    <h1>To-Do List</h1>
+  <button class="theme-toggle" type="button" aria-label="Switch to light gold theme" aria-pressed="false">[ LIGHT / GOLD ]</button>
+  <header class="site-header">
+    <h1>Wong King Long, Ken</h1>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="todolist.html" class="nav-link">To-Do List</a>
+    </nav>
+  </header>
+  <main id="todo-app" class="page-main">
+    <p class="page-kicker">03 / Tasks</p>
+    <h2 class="page-title">To-Do List</h2>
     <form id="todo-form">
       <input type="text" id="todo-input" placeholder="Enter a new task">
       <button type="submit">Add Task</button>
     </form>
     <ul id="todo-list"></ul>
-  </div>
+  </main>
   <script src="script.js"></script>
 </body>
 </html>
